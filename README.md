@@ -96,19 +96,19 @@ Seeded automatically on first startup (`DataInitializer`) when the `admin` table
 
 ---
 
-## 5. GitLab + Docker VPS Deployment
+## 5. GitHub + Docker VPS Deployment
 
-This repository is pre-configured for all-in-one Docker deployment (`mysql` + `backend` + `frontend` Nginx proxy) with GitLab CI/CD ([.gitlab-ci.yml](.gitlab-ci.yml)).
+This repository is pre-configured for all-in-one Docker deployment (`mysql` + `backend` + `frontend` Nginx proxy) with GitHub Actions CI/CD ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)).
 
-### Step 1: Push to Your GitLab Repository
+### Step 1: Push to GitHub
 ```powershell
-git remote add origin <YOUR_GITLAB_REPO_URL>
+git remote add origin https://github.com/NookaNaveenth/A_Gym.git
 git push -u origin main
 ```
 
 ### Step 2: Deploy on Your Cloud VPS (Ubuntu / Debian with Docker & Docker Compose)
 ```bash
-git clone <YOUR_GITLAB_REPO_URL> arnold-strong-gym
+git clone https://github.com/NookaNaveenth/A_Gym.git arnold-strong-gym
 cd arnold-strong-gym
 cp .env.example .env
 # Edit .env and set strong DB_PASSWORD, JWT_SECRET, and CORS_ALLOWED_ORIGINS
@@ -116,9 +116,9 @@ docker compose up -d --build
 ```
 The app will be available on `http://<YOUR_VPS_IP>` (port `80` by default, configurable via `APP_PORT` in `.env`).
 
-### Step 3: Optional Automated GitLab CI/CD Deploys
-In GitLab **Settings → CI/CD → Variables**, add:
+### Step 3: Optional Automated GitHub Actions Deploys
+In GitHub **Settings → Secrets and variables → Actions**, add:
 - `VPS_HOST`: VPS IP or domain
 - `VPS_USER`: SSH username
 - `VPS_APP_DIR`: Path to the cloned repo on the VPS (e.g. `/opt/arnold-strong-gym`)
-- `VPS_SSH_KEY`: Private SSH key for the VPS user (masked/protected)
+- `VPS_SSH_KEY`: Private SSH key for the VPS user
