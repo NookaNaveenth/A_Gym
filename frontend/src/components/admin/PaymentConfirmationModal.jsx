@@ -86,10 +86,10 @@ export default function PaymentConfirmationModal({ installment, isOpen, onClose,
                   Member
                 </p>
                 <p className="mt-0.5 text-sm font-semibold text-gray-900">
-                  {installment.memberNameSnapshot}
+                  {installment.memberName}
                 </p>
                 <span className="mt-1 inline-block rounded border border-[#E7D9A7] bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#7A5D0D]">
-                  {installment.memberCodeSnapshot}
+                  {installment.memberCode}
                 </span>
               </div>
               <div className="text-right">

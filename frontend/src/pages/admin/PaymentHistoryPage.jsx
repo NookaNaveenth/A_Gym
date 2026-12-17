@@ -8,7 +8,7 @@ import {
   X,
 } from 'lucide-react';
 import AdminLayout from '../../components/admin/AdminLayout';
-import apiClient, { extractErrorMessage } from '../../api/client';
+import apiClient, { downloadBlob, extractErrorMessage } from '../../api/client';
 import {
   formatCurrency,
   formatDate,
@@ -44,8 +44,8 @@ export default function PaymentHistoryPage() {
     if (fromDate) params.fromDate = fromDate;
     if (toDate) params.toDate = toDate;
     if (billingMonth && billingYear) {
-      params.month = billingMonth;
-      params.year = billingYear;
+      params.billingMonth = billingMonth;
+      params.billingYear = billingYear;
     }
     return params;
   }, [search, methodFilter, fromDate, toDate, billingMonth, billingYear]);
@@ -74,27 +74,11 @@ export default function PaymentHistoryPage() {
     try {
       const endpoint =
         format === 'excel' ? '/payments/export/excel' : '/payments/export/pdf';
-      const res = await apiClient.get(endpoint, {
-        params: buildParams(),
-        responseType: 'blob',
-      });
-      const blob = new Blob([res.data], {
-        type:
-          format === 'excel'
-            ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-            : 'application/pdf',
-      });
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download =
+      const defaultName =
         format === 'excel'
           ? 'arnold-strong-gym-payment-history.xlsx'
           : 'arnold-strong-gym-payment-history.pdf';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.URL.revokeObjectURL(url);
+      await downloadBlob(endpoint, buildParams(), defaultName);
     } catch (err) {
       console.error(`Failed to export ${format}:`, err);
     } finally {
@@ -321,7 +305,7 @@ export default function PaymentHistoryPage() {
                                 : 'border-[#E7D9A7] bg-[#FAF6EA] text-[#7A5D0D]'
                             }`}
                           >
-                            {p.memberCodeSnapshot}
+                            {p.memberCode}
                           </span>
                         </td>
                         <td
@@ -329,7 +313,7 @@ export default function PaymentHistoryPage() {
                             isReversed ? 'text-gray-500 line-through' : 'text-gray-900'
                           }`}
                         >
-                          {p.memberNameSnapshot}
+                          {p.memberName}
                         </td>
                         <td className="whitespace-nowrap px-4 py-2.5 text-xs text-gray-600">
                           {p.periodStart && p.periodEnd
@@ -447,9 +431,9 @@ export default function PaymentHistoryPage() {
               <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700">
                 <p>
                   <span className="font-semibold text-gray-900">
-                    {reverseTarget.memberNameSnapshot}
+                    {reverseTarget.memberName}
                   </span>{' '}
-                  ({reverseTarget.memberCodeSnapshot})
+                  ({reverseTarget.memberCode})
                 </p>
                 <p className="mt-1 text-gray-500">
                   Amount:{' '}

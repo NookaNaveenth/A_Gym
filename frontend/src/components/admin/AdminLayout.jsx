@@ -26,7 +26,7 @@ export const SIDEBAR_ITEMS = [
   { label: 'Reports', to: '/reports', Icon: BarChart3 },
 ];
 
-const DEFAULT_AVATAR = '/admin-avatar.jpg';
+const DEFAULT_AVATAR = `${import.meta.env.BASE_URL}admin-avatar.jpg`;
 
 export default function AdminLayout({ title, subtitle, actions, children }) {
   const [mobileOpen, setMobileOpen] = useState(false);

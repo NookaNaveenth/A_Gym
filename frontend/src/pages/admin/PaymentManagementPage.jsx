@@ -23,7 +23,7 @@ export default function PaymentManagementPage() {
     try {
       const params = {
         search: search || undefined,
-        status: statusFilter,
+        status: statusFilter === 'ALL' ? undefined : statusFilter,
       };
       if (useMonthFilter) {
         params.month = month;
@@ -136,7 +136,7 @@ export default function PaymentManagementPage() {
                     <tr key={inst.id} className="transition-colors hover:bg-gray-50/90">
                       <td className="whitespace-nowrap px-4 py-2.5">
                         <span className="inline-block rounded border border-[#E7D9A7] bg-[#FAF6EA] px-2 py-0.5 font-mono text-xs font-semibold text-[#7A5D0D]">
-                          {inst.memberCodeSnapshot}
+                          {inst.memberCode}
                         </span>
                       </td>
                       <td className="whitespace-nowrap px-4 py-2.5">
@@ -145,11 +145,11 @@ export default function PaymentManagementPage() {
                             to={`/members/${inst.memberId}`}
                             className="font-semibold text-gray-900 hover:text-[#9E7B16]"
                           >
-                            {inst.memberNameSnapshot}
+                            {inst.memberName}
                           </Link>
                         ) : (
                           <span className="font-semibold text-gray-700">
-                            {inst.memberNameSnapshot}
+                            {inst.memberName}
                           </span>
                         )}
                       </td>

@@ -1,5 +1,0 @@
-target/
-data/
-.git/
-.mvn/wrapper/maven-wrapper.jar
-*.log
