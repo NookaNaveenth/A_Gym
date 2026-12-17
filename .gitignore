@@ -1,0 +1,25 @@
+# Dependencies & Build Outputs
+node_modules/
+frontend/node_modules/
+frontend/dist/
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Local runtime databases & backups (never commit live data)
+backend/data/
+backups/
+*.mv.db
+*.trace.db
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# IDE & OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
